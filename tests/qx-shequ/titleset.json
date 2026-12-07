@@ -1,0 +1,1479 @@
+{
+  "asset": {
+    "version": "0.0",
+    "gltfUpAxis": "Y"
+  },
+  "geometricError": 740.185174080635,
+  "root": {
+    "boundingVolume": {
+      "sphere": [
+        -2762111.11747977,
+        4886084.74013367,
+        3019578.23594771,
+        740.185174080635
+      ]
+    },
+    "refine": "REPLACE",
+    "geometricError": 740.185174080635,
+    "children": [
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762129.6011625,
+            4886058.5025424,
+            3019573.90261544,
+            86.1806535446354
+          ]
+        },
+        "geometricError": 86.1806535446354,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762129.6011625,
+                4886058.5025424,
+                3019573.90261544,
+                86.1806535446354
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p003/Tile_p005_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762105.72618812,
+            4886020.97403647,
+            3019660.04414993,
+            89.3570124501748
+          ]
+        },
+        "geometricError": 89.3570124501748,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762105.72618812,
+                4886020.97403647,
+                3019660.04414993,
+                89.3570124501748
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p004/Tile_p005_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762216.41614193,
+            4886012.48011458,
+            3019569.99899001,
+            89.3013000351099
+          ]
+        },
+        "geometricError": 89.3013000351099,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762216.41614193,
+                4886012.48011458,
+                3019569.99899001,
+                89.3013000351099
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p006_p003/Tile_p006_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762040.13759125,
+            4886111.58986803,
+            3019574.55569081,
+            87.7083896360376
+          ]
+        },
+        "geometricError": 87.7083896360376,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762040.13759125,
+                4886111.58986803,
+                3019574.55569081,
+                87.7083896360376
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p003/Tile_p004_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762148.54580021,
+            4886105.61437164,
+            3019483.67138828,
+            87.3308205570605
+          ]
+        },
+        "geometricError": 87.3308205570605,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762148.54580021,
+                4886105.61437164,
+                3019483.67138828,
+                87.3308205570605
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p002/Tile_p005_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762021.25148529,
+            4886066.55922438,
+            3019662.63117585,
+            88.5793824218273
+          ]
+        },
+        "geometricError": 88.5793824218273,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762021.25148529,
+                4886066.55922438,
+                3019662.63117585,
+                88.5793824218273
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p004/Tile_p004_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762193.06322452,
+            4885968.13842389,
+            3019657.52631667,
+            87.2462412081543
+          ]
+        },
+        "geometricError": 87.2462412081543,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762193.06322452,
+                4885968.13842389,
+                3019657.52631667,
+                87.2462412081543
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p006_p004/Tile_p006_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762236.49040189,
+            4886053.85244488,
+            3019482.03961404,
+            87.0312554447315
+          ]
+        },
+        "geometricError": 87.0312554447315,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762236.49040189,
+                4886053.85244488,
+                3019482.03961404,
+                87.0312554447315
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p006_p002/Tile_p006_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762084.28414541,
+            4885975.66684545,
+            3019745.99725999,
+            90.515373987699
+          ]
+        },
+        "geometricError": 90.515373987699,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762084.28414541,
+                4885975.66684545,
+                3019745.99725999,
+                90.515373987699
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p005/Tile_p005_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762064.05158069,
+            4886153.51562251,
+            3019486.96711963,
+            90.0766137475807
+          ]
+        },
+        "geometricError": 90.0766137475807,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762064.05158069,
+                4886153.51562251,
+                3019486.96711963,
+                90.0766137475807
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p002/Tile_p004_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762302.03156631,
+            4885964.40072108,
+            3019567.51711261,
+            88.138692893392
+          ]
+        },
+        "geometricError": 88.138692893392,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762302.03156631,
+                4885964.40072108,
+                3019567.51711261,
+                88.138692893392
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p007_p003/Tile_p007_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762171.08839174,
+            4886149.46754794,
+            3019397.56511894,
+            90.3055767932495
+          ]
+        },
+        "geometricError": 90.3055767932495,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762171.08839174,
+                4886149.46754794,
+                3019397.56511894,
+                90.3055767932495
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p001/Tile_p005_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762169.76973268,
+            4885925.76704748,
+            3019742.27824033,
+            87.3421263297623
+          ]
+        },
+        "geometricError": 87.3421263297623,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762169.76973268,
+                4885925.76704748,
+                3019742.27824033,
+                87.3421263297623
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p006_p005/Tile_p006_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761953.602007,
+            4886157.63524233,
+            3019576.74926546,
+            88.0588733671813
+          ]
+        },
+        "geometricError": 88.0588733671813,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761953.602007,
+                4886157.63524233,
+                3019576.74926546,
+                88.0588733671813
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p003/Tile_p003_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761997.51125487,
+            4886020.91401262,
+            3019746.19680849,
+            87.921506387447
+          ]
+        },
+        "geometricError": 87.921506387447,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761997.51125487,
+                4886020.91401262,
+                3019746.19680849,
+                87.921506387447
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p005/Tile_p004_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762279.60838531,
+            4885917.80567932,
+            3019654.43032439,
+            86.6837611974332
+          ]
+        },
+        "geometricError": 86.6837611974332,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762279.60838531,
+                4885917.80567932,
+                3019654.43032439,
+                86.6837611974332
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p007_p004/Tile_p007_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762324.15936582,
+            4886004.01909614,
+            3019480.03226987,
+            86.2979835166356
+          ]
+        },
+        "geometricError": 86.2979835166356,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762324.15936582,
+                4886004.01909614,
+                3019480.03226987,
+                86.2979835166356
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p007_p002/Tile_p007_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761932.00091958,
+            4886115.3894238,
+            3019663.67974662,
+            86.9146140619021
+          ]
+        },
+        "geometricError": 86.9146140619021,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761932.00091958,
+                4886115.3894238,
+                3019663.67974662,
+                86.9146140619021
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p004/Tile_p003_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762087.34296247,
+            4886192.92590334,
+            3019399.29511115,
+            88.2935544168893
+          ]
+        },
+        "geometricError": 88.2935544168893,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762087.34296247,
+                4886192.92590334,
+                3019399.29511115,
+                88.2935544168893
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p001/Tile_p004_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762256.38957473,
+            4885875.41260238,
+            3019739.34453298,
+            86.0147553473081
+          ]
+        },
+        "geometricError": 86.0147553473081,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762256.38957473,
+                4885875.41260238,
+                3019739.34453298,
+                86.0147553473081
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p007_p005/Tile_p007_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761976.57922205,
+            4886198.16266864,
+            3019488.86185137,
+            87.5001095817573
+          ]
+        },
+        "geometricError": 87.5001095817573,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761976.57922205,
+                4886198.16266864,
+                3019488.86185137,
+                87.5001095817573
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p002/Tile_p003_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761908.62685509,
+            4886071.39424161,
+            3019748.20628758,
+            88.0867821706942
+          ]
+        },
+        "geometricError": 88.0867821706942,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761908.62685509,
+                4886071.39424161,
+                3019748.20628758,
+                88.0867821706942
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p005/Tile_p003_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761996.1303928,
+            4886241.89430722,
+            3019401.05193411,
+            86.043571923357
+          ]
+        },
+        "geometricError": 86.043571923357,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761996.1303928,
+                4886241.89430722,
+                3019401.05193411,
+                86.043571923357
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p001/Tile_p003_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762190.69201835,
+            4886181.61809136,
+            3019320.65545207,
+            76.5158744026183
+          ]
+        },
+        "geometricError": 76.5158744026183,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762190.69201835,
+                4886181.61809136,
+                3019320.65545207,
+                76.5158744026183
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p005_p000/Tile_p005_p000.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762389.83207977,
+            4885912.88694549,
+            3019565.94088315,
+            87.1262403041678
+          ]
+        },
+        "geometricError": 87.1262403041678,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762389.83207977,
+                4885912.88694549,
+                3019565.94088315,
+                87.1262403041678
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p008_p003/Tile_p008_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761974.62488131,
+            4885979.65757612,
+            3019823.09673828,
+            75.5164655950818
+          ]
+        },
+        "geometricError": 75.5164655950818,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761974.62488131,
+                4885979.65757612,
+                3019823.09673828,
+                75.5164655950818
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p006/Tile_p004_p006.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761865.36042625,
+            4886205.06301191,
+            3019578.67438943,
+            85.9108247392995
+          ]
+        },
+        "geometricError": 85.9108247392995,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761865.36042625,
+                4886205.06301191,
+                3019578.67438943,
+                85.9108247392995
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p003/Tile_p002_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762102.81935756,
+            4886231.6983599,
+            3019321.49529177,
+            75.6500967502606
+          ]
+        },
+        "geometricError": 75.6500967502606,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762102.81935756,
+                4886231.6983599,
+                3019321.49529177,
+                75.6500967502606
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p004_p000/Tile_p004_p000.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762366.77872037,
+            4885867.92548695,
+            3019650.2983912,
+            85.596159961351
+          ]
+        },
+        "geometricError": 85.596159961351,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762366.77872037,
+                4885867.92548695,
+                3019650.2983912,
+                85.596159961351
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p008_p004/Tile_p008_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762410.87189927,
+            4885957.22218391,
+            3019477.73826444,
+            85.4979769452582
+          ]
+        },
+        "geometricError": 85.4979769452582,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762410.87189927,
+                4885957.22218391,
+                3019477.73826444,
+                85.4979769452582
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p008_p002/Tile_p008_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761843.89914276,
+            4886163.78863437,
+            3019666.04307239,
+            87.0507300665619
+          ]
+        },
+        "geometricError": 87.0507300665619,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761843.89914276,
+                4886163.78863437,
+                3019666.04307239,
+                87.0507300665619
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p004/Tile_p002_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761887.13776014,
+            4886028.53242599,
+            3019824.91347444,
+            75.8135496642468
+          ]
+        },
+        "geometricError": 75.8135496642468,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761887.13776014,
+                4886028.53242599,
+                3019824.91347444,
+                75.8135496642468
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p006/Tile_p003_p006.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761886.75131535,
+            4886247.8285815,
+            3019489.28165446,
+            85.830759957382
+          ]
+        },
+        "geometricError": 85.830759957382,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761886.75131535,
+                4886247.8285815,
+                3019489.28165446,
+                85.830759957382
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p002/Tile_p002_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762015.31275254,
+            4886280.10068393,
+            3019320.75073206,
+            75.5117960254817
+          ]
+        },
+        "geometricError": 75.5117960254817,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762015.31275254,
+                4886280.10068393,
+                3019320.75073206,
+                75.5117960254817
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p003_p000/Tile_p003_p000.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762343.87132042,
+            4885824.17889657,
+            3019737.52217554,
+            84.4103128518034
+          ]
+        },
+        "geometricError": 84.4103128518034,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762343.87132042,
+                4885824.17889657,
+                3019737.52217554,
+                84.4103128518034
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p008_p005/Tile_p008_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761909.34987205,
+            4886289.5648862,
+            3019402.46646581,
+            85.6749579813396
+          ]
+        },
+        "geometricError": 85.6749579813396,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761909.34987205,
+                4886289.5648862,
+                3019402.46646581,
+                85.6749579813396
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p001/Tile_p002_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761823.61895826,
+            4886121.43385776,
+            3019752.03141569,
+            89.4896034469508
+          ]
+        },
+        "geometricError": 89.4896034469508,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761823.61895826,
+                4886121.43385776,
+                3019752.03141569,
+                89.4896034469508
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p005/Tile_p002_p005.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761778.39531509,
+            4886254.21000091,
+            3019579.32765011,
+            85.645768860489
+          ]
+        },
+        "geometricError": 85.645768860489,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761778.39531509,
+                4886254.21000091,
+                3019579.32765011,
+                85.645768860489
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p001_p003/Tile_p001_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762476.61057994,
+            4885864.33068223,
+            3019563.12930142,
+            88.0150899664762
+          ]
+        },
+        "geometricError": 88.0150899664762,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762476.61057994,
+                4885864.33068223,
+                3019563.12930142,
+                88.0150899664762
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p009_p003/Tile_p009_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762456.07938536,
+            4885820.59200381,
+            3019647.79059331,
+            87.6973182552436
+          ]
+        },
+        "geometricError": 87.6973182552436,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762456.07938536,
+                4885820.59200381,
+                3019647.79059331,
+                87.6973182552436
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p009_p004/Tile_p009_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761756.58984931,
+            4886210.76435941,
+            3019669.15103847,
+            87.1962147230365
+          ]
+        },
+        "geometricError": 87.1962147230365,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761756.58984931,
+                4886210.76435941,
+                3019669.15103847,
+                87.1962147230365
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p001_p004/Tile_p001_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761800.67525871,
+            4886296.86682414,
+            3019491.92904776,
+            85.5411392721961
+          ]
+        },
+        "geometricError": 85.5411392721961,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761800.67525871,
+                4886296.86682414,
+                3019491.92904776,
+                85.5411392721961
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p001_p002/Tile_p001_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761799.95388145,
+            4886079.32755029,
+            3019827.06407093,
+            77.2249237559499
+          ]
+        },
+        "geometricError": 77.2249237559499,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761799.95388145,
+                4886079.32755029,
+                3019827.06407093,
+                77.2249237559499
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p006/Tile_p002_p006.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761928.48873903,
+            4886329.38352904,
+            3019323.39305856,
+            76.22807003367
+          ]
+        },
+        "geometricError": 76.22807003367,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761928.48873903,
+                4886329.38352904,
+                3019323.39305856,
+                76.22807003367
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p002_p000/Tile_p002_p000.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761822.11006656,
+            4886341.36665364,
+            3019403.54280461,
+            85.4229731306812
+          ]
+        },
+        "geometricError": 85.4229731306812,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761822.11006656,
+                4886341.36665364,
+                3019403.54280461,
+                85.4229731306812
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p001_p001/Tile_p001_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761714.43678911,
+            4886127.51853051,
+            3019835.29861773,
+            79.3749180549897
+          ]
+        },
+        "geometricError": 79.3749180549897,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761714.43678911,
+                4886127.51853051,
+                3019835.29861773,
+                79.3749180549897
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p001_p006/Tile_p001_p006.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762559.82822543,
+            4885818.25254321,
+            3019560.41608686,
+            90.5274820294116
+          ]
+        },
+        "geometricError": 90.5274820294116,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762559.82822543,
+                4885818.25254321,
+                3019560.41608686,
+                90.5274820294116
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p010_p003/Tile_p010_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762538.55901258,
+            4885775.31608929,
+            3019648.6150216,
+            88.5399419339045
+          ]
+        },
+        "geometricError": 88.5399419339045,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762538.55901258,
+                4885775.31608929,
+                3019648.6150216,
+                88.5399419339045
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p010_p004/Tile_p010_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761698.08117251,
+            4886312.65831358,
+            3019590.9457547,
+            91.9361743935605
+          ]
+        },
+        "geometricError": 91.9361743935605,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761698.08117251,
+                4886312.65831358,
+                3019590.9457547,
+                91.9361743935605
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p000_p003/Tile_p000_p003.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2762585.11289121,
+            4885857.17387035,
+            3019475.67595676,
+            88.496734180044
+          ]
+        },
+        "geometricError": 88.496734180044,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2762585.11289121,
+                4885857.17387035,
+                3019475.67595676,
+                88.496734180044
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p010_p002/Tile_p010_p002.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761675.07358803,
+            4886275.04127089,
+            3019675.32722454,
+            94.0015948967146
+          ]
+        },
+        "geometricError": 94.0015948967146,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761675.07358803,
+                4886275.04127089,
+                3019675.32722454,
+                94.0015948967146
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p000_p004/Tile_p000_p004.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761738.00921547,
+            4886395.10216913,
+            3019407.28021599,
+            87.1814190137158
+          ]
+        },
+        "geometricError": 87.1814190137158,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761738.00921547,
+                4886395.10216913,
+                3019407.28021599,
+                87.1814190137158
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p000_p001/Tile_p000_p001.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761627.90185922,
+            4886184.16753269,
+            3019832.34798313,
+            80.174309854772
+          ]
+        },
+        "geometricError": 80.174309854772,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761627.90185922,
+                4886184.16753269,
+                3019832.34798313,
+                80.174309854772
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p000_p006/Tile_p000_p006.json"
+            }
+          }
+        ]
+      },
+      {
+        "boundingVolume": {
+          "sphere": [
+            -2761649.48727587,
+            4886228.04267558,
+            3019760.71282649,
+            92.514078200184
+          ]
+        },
+        "geometricError": 92.514078200184,
+        "children": [
+          {
+            "boundingVolume": {
+              "sphere": [
+                -2761649.48727587,
+                4886228.04267558,
+                3019760.71282649,
+                92.514078200184
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "url": "Data/Tile_p000_p005/Tile_p000_p005.json"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>D10 透明开销重测 v4：动态循环 + FPS 对比</title>
+<style>
+  body{margin:0;font:14px/1.7 monospace;background:#111;color:#ddd}
+  #panel{position:fixed;top:12px;left:12px;background:rgba(0,0,0,.85);padding:14px 18px;border-radius:8px;z-index:10;white-space:pre;max-width:640px}
+  #fps{position:fixed;top:12px;right:12px;background:rgba(0,0,0,.85);padding:8px 14px;border-radius:8px;z-index:10;font-size:13px}
+  button{font:14px monospace;padding:6px 14px;margin-bottom:10px;cursor:pointer}
+</style></head>
+<body>
+<div id="panel">
+  <button id="run">一键对照测试（约 40 秒）</button>
+  <div id="out">v4：动态循环（uniform 控制负载，不重编译）+ FPS 墙钟双指标</div>
+</div>
+<div id="fps">FPS: --</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const LAYERS = 5;
+const TARGET_MS = 8;      // 标定目标：不透明组 ≈ 8ms
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+renderer.info.autoReset = false;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 2000);
+camera.position.set(0, 0, 100);
+
+// ★ 关键改动：循环上限是 uniform（动态），WebGL2 下合法，不触发编译器展开
+const vert = `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const frag = `
+  precision highp float;
+  uniform float uOpacity;
+  uniform int uIter;
+  void main(){
+    float acc = 0.0;
+    for(int k=0;k<uIter;k++){ acc += sin(float(k)) * 1e-7; }
+    gl_FragColor = vec4(1.0, 0.0, 0.0, uOpacity);
+    gl_FragColor.rgb += acc;
+  }`;
+
+const geo = new THREE.PlaneGeometry(200, 200);
+const meshes = [];
+for(let i=0;i<LAYERS;i++){
+  const mat = new THREE.ShaderMaterial({
+    uniforms:{ uOpacity:{value:1}, uIter:{value:1000} },
+    vertexShader:vert, fragmentShader:frag,
+    transparent:false, depthWrite:true,
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.z = -i;
+  scene.add(m); meshes.push(m);
+}
+function setIter(n){ meshes.forEach(m=>m.material.uniforms.uIter.value = n); }
+function setMode(mode){
+  const t = mode === '半透明';
+  meshes.forEach(m=>{
+    m.material.uniforms.uOpacity.value = t ? 0.5 : 1.0;
+    m.material.transparent = t;
+    m.material.depthWrite = !t;
+    m.material.needsUpdate = true;   // 只在切模式时编译一次
+  });
+}
+
+const gl = renderer.getContext();
+const frame = () => new Promise(r => requestAnimationFrame(r));
+let measuring = false, lastT = performance.now(), nF = 0;
+function fpsLoop(t){
+  nF++;
+  if(t - lastT > 1000){
+    document.getElementById('fps').textContent =
+      `FPS: ${measuring ? '测量中' : Math.round(nF*1000/(t-lastT))}`;
+    nF = 0; lastT = t;
+  }
+  if(!measuring){ renderer.info.reset(); renderer.render(scene, camera); }
+  requestAnimationFrame(fpsLoop);
+}
+
+async function finishMs(n){            // gl.finish 同步计时，n 帧平均
+  let total = 0;
+  for(let i=0;i<n;i++){
+    renderer.info.reset();
+    const t0 = performance.now();
+    renderer.render(scene, camera);
+    gl.finish();
+    total += performance.now() - t0;
+    await frame();
+  }
+  return total/n;
+}
+async function fpsMs(sec){             // FPS 墙钟：连续渲染 sec 秒，每帧平均毫秒
+  const n = Math.round(sec * 120);     // 采样循环次数（与刷新率无关的近似帧数）
+  let frames = 0;
+  const t0 = performance.now();
+  while(performance.now() - t0 < sec*1000){
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    frames++;
+    await frame();
+  }
+  return (performance.now() - t0)/frames;
+}
+
+async function measure(mode){
+  setMode(mode);
+  await finishMs(20);                  // 切模式重编译预热
+  const f = await finishMs(120);
+  const w = await fpsMs(2);
+  return {f, w, calls: renderer.info.render.calls};
+}
+
+document.getElementById('run').onclick = async () => {
+  const out = document.getElementById('out');
+  document.getElementById('run').disabled = true;
+  measuring = true;
+
+  // ---- 标定：动态调 uIter 到不透明 ≈ 8ms，编译只发生一次 ----
+  setMode('不透明');
+  setIter(1000);
+  await finishMs(30);                  // 预热（唯一一次重编译）
+  let ms = await finishMs(40);
+  let iter = Math.max(1000, Math.min(40000, Math.round(1000 * TARGET_MS / ms)));
+  setIter(iter);
+  await finishMs(30);
+  ms = await finishMs(40);
+  let guard = 0;
+  while(ms < TARGET_MS*0.6 && iter < 40000 && guard++ < 3){   // 校验：不够就再加码
+    iter = Math.min(40000, Math.round(iter * TARGET_MS / ms));
+    setIter(iter);
+    await finishMs(30);
+    ms = await finishMs(40);
+  }
+
+  out.textContent = `标定完成 uIter=${iter}，不透明 ${ms.toFixed(2)}ms\n正式测试中…（约 30 秒）勿切窗口`;
+  const a = await measure('不透明');
+  const b = await measure('半透明');
+  measuring = false;
+  const ok = a.f > 2;
+  out.textContent =
+`─ D10 v4 实测（${LAYERS} 层全屏 · uIter=${iter}） ─
+① 不透明 : finish ${a.f.toFixed(2)} ms | FPS墙钟 ${a.w.toFixed(2)} ms/帧 | calls:${a.calls}
+② 半透明 : finish ${b.f.toFixed(2)} ms | FPS墙钟 ${b.w.toFixed(2)} ms/帧 | calls:${b.calls}
+透明税   : ${(b.f/a.f).toFixed(1)} 倍（finish） / ${(b.w/a.w).toFixed(1)} 倍（FPS墙钟）
+诊断     : 场景对象 ${scene.children.length} 个（应为 ${LAYERS}）
+${ok ? '✓ 不透明组 > 2ms，着色器确认在跑，数据可信' :
+  '⚠ 不透明组仍 < 2ms → 把控制台报错截图发我（大概率还是编译问题）'}`;
+  document.getElementById('run').disabled = false;
+};
+
+requestAnimationFrame(fpsLoop);
+</script></body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(1);
+renderer.info.autoReset = false;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 2000);
+camera.position.set(0, 0, 600);
+
+// 共用同一份几何体和材质 → 唯一变量是盒子数量（= calls 数）
+const geo = new THREE.BoxGeometry(2, 2, 2);
+const mat = new THREE.MeshBasicMaterial({color:0x44aaff});
+let meshes = [];
+function build(n){
+  meshes.forEach(m => scene.remove(m)); meshes = [];
+  for(let i=0;i<n;i++){
+    const m = new THREE.Mesh(geo, mat);
+    const col = i % 40, row = Math.floor(i/40);
+    m.position.set((col-20)*12, (row - Math.ceil(n/40)/2)*12, 0);  // 铺满视锥，保证全入镜
+    scene.add(m); meshes.push(m);
+  }
+}
+
+const gl = renderer.getContext();
+const frame = () => new Promise(r => requestAnimationFrame(r));
+async function measure(n){
+  build(n);
+  for(let i=0;i<60;i++){renderer.info.reset(); renderer.render(scene,camera); await frame();} // 预热
+  let total = 0;
+  for(let i=0;i<120;i++){
+    renderer.info.reset();
+    const t0 = performance.now();
+    renderer.render(scene, camera);
+    gl.finish();
+    total += performance.now() - t0;
+    await frame();
+  }
+  return {n, ms:+(total/120).toFixed(2), calls:renderer.info.render.calls, tri:renderer.info.render.triangles};
+}
+(async()=>{
+  for(const n of [500,1000,2000,4000]){
+    const r = await measure(n);
+    console.log(`${r.n} 盒 → calls:${r.calls} triangles:${r.tri} ms/帧:${r.ms}`);
+  }
+})();
+</script></body></html>

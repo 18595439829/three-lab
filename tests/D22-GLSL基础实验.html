@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D22 · GLSL 基础实验</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #07101e; color: #e7f5ff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { padding: 20px 24px 12px; border-bottom: 1px solid #1d344b; }
+    h1 { margin: 0 0 6px; font-size: 21px; }
+    header p { margin: 0; color: #8faec5; font-size: 13px; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: calc(100vh - 77px); }
+    #stage { position: relative; min-height: 560px; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .badge { position: absolute; left: 18px; top: 16px; padding: 8px 11px; border: 1px solid #28506c; border-radius: 7px; background: #081725cc; color: #9edcff; font-size: 12px; pointer-events: none; }
+    aside { padding: 20px; background: #0a1625; border-left: 1px solid #1d344b; }
+    h2 { margin: 0 0 14px; font-size: 15px; color: #67c7ff; }
+    label { display: block; margin: 18px 0 7px; font-size: 13px; color: #b9d3e6; }
+    label span { float: right; color: #fff; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: #39b8ff; }
+    .check { display: flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 13px; }
+    .check input { accent-color: #39b8ff; }
+    button { width: 100%; margin-top: 20px; padding: 10px; border: 1px solid #2a668b; border-radius: 6px; background: #102d43; color: #d9f2ff; cursor: pointer; }
+    button:hover { background: #173e5b; }
+    .note { margin-top: 22px; padding-top: 16px; border-top: 1px solid #1d344b; color: #89a8be; font-size: 12px; line-height: 1.8; }
+    code { color: #8fddff; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } #stage { min-height: 55vh; } aside { border-left: 0; border-top: 1px solid #1d344b; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>D22 · GLSL 基础实验</h1>
+    <p>顶点着色器负责位置，片元着色器负责颜色；uniform 由 JS 传参，varying 在三角形内部插值。</p>
+  </header>
+  <main>
+    <div id="stage">
+      <div class="badge">顶点位移 + UV 渐变 + 网格 + 扫描线</div>
+    </div>
+    <aside>
+      <h2>实时参数</h2>
+      <label for="amp">顶点振幅 uAmp <span id="ampVal">0.25</span></label>
+      <input id="amp" type="range" min="0" max="0.6" step="0.01" value="0.25" />
+      <label for="speed">动画速度 uSpeed <span id="speedVal">1.00</span></label>
+      <input id="speed" type="range" min="0" max="3" step="0.05" value="1" />
+      <label for="grid">网格强度 uGrid <span id="gridVal">0.35</span></label>
+      <input id="grid" type="range" min="0" max="1" step="0.01" value="0.35" />
+      <div class="check"><input id="scan" type="checkbox" checked /><label for="scan" style="margin:0">开启片元扫描线 uScan</label></div>
+      <button id="pause">暂停动画</button>
+      <div class="note">
+        实验顺序：<br>
+        ① 振幅归零 → 平面不再起伏；<br>
+        ② 只关扫描线 → 几何不变、颜色变；<br>
+        ③ 暂停后调振幅 → 仍然会改变顶点；<br>
+        ④ 速度归零 → uTime 不再前进。<br><br>
+        核心代码在 <code>vertexShader</code> 与 <code>fragmentShader</code>。
+      </div>
+    </aside>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const stage = document.querySelector('#stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07101e);
+    const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 100);
+    camera.position.set(0, 4.1, 5.2);
+    camera.lookAt(0, 0, 0);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.minDistance = 2.5;
+    controls.maxDistance = 10;
+    controls.maxPolarAngle = Math.PI * 0.48;
+
+    // JavaScript 只保存参数；真正计算位置和颜色的是下面的两个着色器。
+    const uniforms = {
+      uTime: { value: 0 },
+      uAmp: { value: 0.25 },
+      uGrid: { value: 0.35 },
+      uScan: { value: 1 }
+    };
+
+    const vertexShader = /* glsl */`
+      uniform float uTime;
+      uniform float uAmp;
+
+      // 顶点着色器输出，光栅化时自动插值到每个片元。
+      varying vec2 vUv;
+
+      void main() {
+        vUv = uv;
+
+        vec3 transformed = position;
+
+        //  experiment 1：修改这一行，观察顶点位移。
+        transformed.z += sin(position.x * 3.0 + uTime) * uAmp;
+        transformed.z += cos(position.y * 2.5 + uTime * 0.7) * uAmp * 0.35;
+
+        // 顶点着色器的必备输出：裁剪空间坐标。
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
+      }
+    `;
+
+    const fragmentShader = /* glsl */`
+      uniform float uTime;
+      uniform float uGrid;
+      uniform float uScan;
+
+      varying vec2 vUv;
+
+      void main() {
+        // experiment 3：vUv 是当前片元的 UV，不是某个顶点的 UV。
+        vec3 bottom = vec3(0.03, 0.12, 0.30);
+        vec3 top = vec3(0.10, 0.82, 0.95);
+        vec3 color = mix(bottom, top, vUv.y);
+
+        // 根据 UV 到网格边界的距离画线。
+        vec2 gridUv = vUv * 12.0;
+        vec2 distToLine = abs(fract(gridUv - 0.5) - 0.5) / fwidth(gridUv);
+        float grid = 1.0 - min(min(distToLine.x, distToLine.y), 1.0);
+        color += vec3(0.18, 0.55, 0.75) * grid * uGrid;
+
+        // experiment 4：只改片元颜色，不改变任何顶点。
+        float scanY = fract(uTime * 0.18);
+        float scan = smoothstep(0.08, 0.0, abs(vUv.y - scanY));
+        color += vec3(0.10, 0.80, 1.0) * scan * uScan;
+
+        // 片元着色器的颜色输出。
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader,
+      fragmentShader,
+      side: THREE.DoubleSide
+    });
+
+    const geometry = new THREE.PlaneGeometry(4.2, 3.2, 100, 80);
+    const plane = new THREE.Mesh(geometry, material);
+    plane.rotation.x = -Math.PI / 2;
+    scene.add(plane);
+
+    const grid = new THREE.GridHelper(8, 16, 0x245271, 0x153149);
+    grid.position.y = -0.65;
+    scene.add(grid);
+
+    const amp = document.querySelector('#amp');
+    const speed = document.querySelector('#speed');
+    const gridControl = document.querySelector('#grid');
+    const scan = document.querySelector('#scan');
+    const pause = document.querySelector('#pause');
+    let paused = false;
+    let elapsed = 0;
+    let last = performance.now();
+
+    amp.addEventListener('input', () => {
+      uniforms.uAmp.value = Number(amp.value);
+      document.querySelector('#ampVal').textContent = Number(amp.value).toFixed(2);
+    });
+    speed.addEventListener('input', () => {
+      document.querySelector('#speedVal').textContent = Number(speed.value).toFixed(2);
+    });
+    gridControl.addEventListener('input', () => {
+      uniforms.uGrid.value = Number(gridControl.value);
+      document.querySelector('#gridVal').textContent = Number(gridControl.value).toFixed(2);
+    });
+    scan.addEventListener('change', () => { uniforms.uScan.value = scan.checked ? 1 : 0; });
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.textContent = paused ? '继续动画' : '暂停动画';
+    });
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!paused) elapsed += dt * Number(speed.value);
+      uniforms.uTime.value = elapsed;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = stage.clientWidth / stage.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+    });
+  </script>
+</body>
+</html>

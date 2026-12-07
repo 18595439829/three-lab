@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <script src="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Cesium.js"></script>
+  <link href="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html,
+    body,
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer"></div>
+  <script type="module">
+    // baseLayer:false 不用 Ion token；影像用 OSM 免费瓦片
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+      baseLayer: false,
+      baseLayerPicker: false,
+      infoBox: false,
+      timeline: false,
+      animation: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+    });
+    viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      maximumLevel: 18
+    }));
+
+    // 测量纪律：瓦片加载进度 + FPS
+    // viewer.scene.globe.tileLoadProgressEvent.addEventListener((q) =>
+    //   console.log("待加载瓦片:", q),
+    // );
+    viewer.scene.debugShowFramesPerSecond = true;
+
+    // ===== 坐标系统实验 =====
+    // ① Cartographic：经纬度但单位是弧度（大坑！）
+    const wuhan = Cesium.Cartographic.fromDegrees(114.305, 30.593);
+    console.log("Cartographic 弧度值:", wuhan.longitude, wuhan.latitude);
+
+    // ② Cartesian3：地心直角坐标（x,y,z，米），Cesium 一切计算的真实底座
+    const wuhanXYZ = Cesium.Cartographic.toCartesian(wuhan);
+    console.log("Cartesian3:", wuhanXYZ);
+
+    // ③ 互转验证：Cartesian3 → Cartographic → 度
+    const back = Cesium.Cartographic.fromCartesian(wuhanXYZ);
+    console.log(
+      "转回度数:",
+      Cesium.Math.toDegrees(back.longitude),
+      Cesium.Math.toDegrees(back.latitude),
+    );
+
+    // ④ 测距：武汉→北京，直线弦长 vs 贴地测地线，差值本身就是知识点
+    const beijingXYZ = Cesium.Cartographic.toCartesian(
+      Cesium.Cartographic.fromDegrees(116.4, 39.9),
+    );
+    console.log(
+      "弦长(米):",
+      Cesium.Cartesian3.distance(wuhanXYZ, beijingXYZ).toFixed(0),
+    );
+    const geo = new Cesium.EllipsoidGeodesic(
+      wuhan,
+      Cesium.Cartographic.fromDegrees(116.4, 39.9),
+    );
+    console.log("测地线(米):", geo.surfaceDistance.toFixed(0));
+
+    // ===== 相机实验 =====
+    // viewer.camera.flyTo({
+    //   destination: Cesium.Cartesian3.fromDegrees(114.305, 30.593, 20000),
+    //   orientation: {
+    //     heading: Cesium.Math.toRadians(0),
+    //     pitch: Cesium.Math.toRadians(-45),
+    //     roll: 0,
+    //   },
+    //   duration: 3,
+    // });
+
+
+    // 3D Tiles 数据源（备胎梯子，按顺序试）
+    const TILESET_URLS = [
+      // ① mars3d 公开示例：合成小区倾斜摄影（国内可达，无 token）
+      'https://data.mars3d.cn/3dtiles/qx-shequ/tileset.json',
+      // ② jsdelivr 镜像的官方样例（小体量，结构清晰）
+      'https://cdn.jsdelivr.net/gh/CesiumGS/3d-tiles-samples@master/samples/TilesetOfTiles/tileset.json'
+    ];
+
+    async function loadTileset(url) {
+      const tileset = await Cesium.Cesium3DTileset.fromUrl(url, {
+        maximumScreenSpaceError: 16,        // ★ 今天的主角：默认 16
+        skipLevelOfDetail: false
+      });
+      viewer.scene.primitives.add(tileset);
+      await viewer.zoomTo(tileset);
+      return tileset;
+    }
+
+    // loadTileset('../3dtiles-mini/tileset.json').then(tileset => {
+    //   window.tileset = tileset;
+    //   tileset.loadProgress.addEventListener((p, done) =>
+    //     console.log('待处理', p, '| 已处理', done, '| 就绪:', tileset.tilesLoaded));
+    //   console.log('root geometricError:', tileset.root.geometricError,
+    //     '| 子节点数:', tileset.root.children.length,
+    //     '| refine:', tileset.root.refine);
+    // });
+
+    // ① 内联一份最小 GeoJSON：武汉 3 个巡检点 + 1 条巡检线
+    const geojson = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { name: "江滩巡检点A", 等级: "高", 负责人: "郝洋洋" },
+          geometry: { type: "Point", coordinates: [114.29, 30.57] }
+        },
+        {
+          type: "Feature",
+          properties: { name: "江滩巡检点B", 等级: "低", 负责人: "张三" },
+          geometry: { type: "Point", coordinates: [114.31, 30.58] }
+        },
+        {
+          type: "Feature",
+          properties: { name: "巡检路线1" },
+          geometry: {
+            type: "LineString",
+            coordinates: [[114.29, 30.57], [114.30, 30.575], [114.31, 30.58]]
+          }
+        }
+      ]
+    };
+
+    // ② 加载：GeoJSON → DataSource（一批 Entity），返回 Promise
+    const ds = await Cesium.GeoJsonDataSource.load(geojson, {
+      clampToGround: true,               // ★ 贴地：没有这个点会埋进椭球/悬空
+      stroke: Cesium.Color.LIME,         // 线默认色
+      fill: Cesium.Color.CYAN.withAlpha(0.4)  // 面默认填充
+    });
+    viewer.dataSources.add(ds);
+    await viewer.zoomTo(ds);
+
+    // ③ 逐个定制样式：按 properties 差异化（业务常用：按等级改颜色）
+    ds.entities.values.forEach(e => {
+      if (e.properties?.等级?.getValue() === '高') {
+        e.point = { pixelSize: 14, color: Cesium.Color.RED, outlineWidth: 2 };
+        e.label = {
+          text: e.name, pixelOffset: new Cesium.Cartesian2(0, -18),
+          font: '14px sans-serif', fillColor: Cesium.Color.WHITE,
+          showBackground: true
+        };
+      }
+    });
+
+    // ④ 点击取属性——业务系统"点设备弹面板"的 Cesium 版
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    handler.setInputAction(movement => {
+      const picked = viewer.scene.pick(movement.position);
+      if (picked?.id?.properties) {   // 命中的 Entity
+        const props = picked.id.properties.getValue(Cesium.JulianDate.now());
+        console.log('点击到:', picked.id.name, props);   // GeoJSON properties 全在这
+      }
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+
+    // 一架无人机沿江飞 60 秒：position 按时间采样，引擎自动插值
+    const czml = [{
+      id: "document", name: "drone",
+      version: "1.0",
+      clock: {
+        interval: "2026-11-25T10:00:00Z/2026-11-25T10:01:00Z",
+        currentTime: "2026-11-25T10:00:00Z", multiplier: 10, range: "LOOP_STOP"
+      }
+    }, {
+      id: "drone-1", name: "无人机1",
+      availability: "2026-11-25T10:00:00Z/2026-11-25T10:01:00Z",
+      position: {
+        epoch: "2026-11-25T10:00:00Z",
+        cartographicDegrees: [
+          0, 114.28, 30.57, 100,     // [秒, 经, 纬, 高] 时间采样序列
+          30, 114.30, 30.58, 150,
+          60, 114.32, 30.59, 120
+        ],
+        interpolationAlgorithm: "LAGRANGE",   // 拉格朗日插值，轨迹变平滑曲线
+        interpolationDegree: 2
+      },
+      point: { pixelSize: 10, color: { rgbaf: [1, 0.6, 0, 1] } },
+      path: {
+        show: true, leadTime: 0, trailTime: 60, width: 2,
+        material: { solidColor: { color: { rgbaf: [1, 0.8, 0, 0.8] } } }
+      }
+    }];
+    const czmlDs = await Cesium.CzmlDataSource.load(czml);
+    viewer.dataSources.add(czmlDs);
+    viewer.clock.shouldAnimate = true;   // 时间开跑，无人机动了
+
+
+    viewer.entities.add({
+      position: Cesium.Cartesian3.fromDegrees(114.30, 30.565, 50),
+      orientation: Cesium.Transforms.headingPitchRollQuaternion(
+        Cesium.Cartesian3.fromDegrees(114.30, 30.565),
+        new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(45), 0, 0)),
+      model: { uri: '../3dtiles-mini/box.glb', minimumPixelSize: 64 }  // 昨天的盒子复用
+    });
+
+  </script>
+</body>
+
+</html>

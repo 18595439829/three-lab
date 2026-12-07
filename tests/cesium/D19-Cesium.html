@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <script src="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Cesium.js"></script>
+  <link href="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html,
+    body,
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer"></div>
+  <script type="module">
+    // baseLayer:false 不用 Ion token；影像用 OSM 免费瓦片
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+      baseLayer: false,
+      baseLayerPicker: false,
+      infoBox: false,
+      timeline: false,
+      animation: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+    });
+    viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      maximumLevel: 18
+    }));
+
+    // 测量纪律：瓦片加载进度 + FPS
+    // viewer.scene.globe.tileLoadProgressEvent.addEventListener((q) =>
+    //   console.log("待加载瓦片:", q),
+    // );
+    viewer.scene.debugShowFramesPerSecond = true;
+
+    async function loadBench(url, options = {}, label = '组') {
+      const t0 = performance.now();
+      let loaded = 0, failed = 0, lastAt = t0;
+      let initialAt = null, allAt = null, quietAt = null;
+
+      const tileset = await Cesium.Cesium3DTileset.fromUrl(url, {
+        maximumScreenSpaceError: 16, ...options
+      });
+
+      // ① 首屏语义信号（官方初始加载完成）
+      if (tileset.initialTilesLoaded?.addEventListener)
+        tileset.initialTilesLoaded.addEventListener(() => {
+          if (initialAt === null) initialAt = performance.now();
+        });
+      // ② 全量信号
+      if (tileset.allTilesLoaded?.addEventListener)
+        tileset.allTilesLoaded.addEventListener(() => {
+          if (allAt === null) allAt = performance.now();
+        });
+      // ③ 逐瓦片计数 + 静默窗口兜底
+      tileset.tileLoad.addEventListener(() => { loaded++; lastAt = performance.now(); });
+      tileset.tileFailed.addEventListener((e) => {
+        failed++; lastAt = performance.now();
+        console.log('[失败瓦片]', e.url, e.message);
+      });
+
+      viewer.scene.primitives.add(tileset);
+      await viewer.zoomTo(tileset);
+
+      const QUIET = 800, deadline = performance.now() + 20000;
+      while (performance.now() < deadline) {
+        await new Promise(r => setTimeout(r, 100));
+        if (loaded + failed > 0 && performance.now() - lastAt >= QUIET) {
+          quietAt = lastAt;
+          break;
+        }
+      }
+
+      const fmt = t => t === null ? '未触发' : (t - t0).toFixed(0) + 'ms';
+      console.log(`[${label}] 首屏 ${fmt(initialAt)} | 全量 ${fmt(allAt)} | 静默 ${fmt(quietAt)} | 成功 ${loaded} | 失败 ${failed}`);
+      return tileset;
+    }
+
+
+
+
+    const url = 'http://localhost:8082/tileset.json';
+    // 用法（每组刷新页面跑一次，或依次跑但记录总量差）：
+    // await loadBench(url, {}, '基线');
+    // await loadBench(url, { dynamicScreenSpaceError: true }, 'A·dynamicSSE');
+    await loadBench(url, { skipLevelOfDetail: true }, 'B·skipLOD');
+    // await loadBench(url, { preloadSiblings: true, cullRequestsWhileMoving: true }, 'C·预载裁剪');
+
+
+
+  </script>
+</body>
+
+</html>

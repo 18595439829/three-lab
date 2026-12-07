@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <script src="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Cesium.js"></script>
+  <link href="https://registry.npmmirror.com/cesium/1.120.0/files/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html,
+    body,
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer"></div>
+  <script type="module">
+    // baseLayer:false 不用 Ion token；影像用 OSM 免费瓦片
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+      baseLayer: false,
+      baseLayerPicker: false,
+      infoBox: false,
+      timeline: false,
+      animation: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+    });
+    viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      maximumLevel: 18
+    }));
+
+    // 测量纪律：瓦片加载进度 + FPS
+    // viewer.scene.globe.tileLoadProgressEvent.addEventListener((q) =>
+    //   console.log("待加载瓦片:", q),
+    // );
+    viewer.scene.debugShowFramesPerSecond = true;
+
+
+    const geojson = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { name: "江滩巡检点A", 等级: "高", 负责人: "郝洋洋" },
+          geometry: { type: "Point", coordinates: [114.29, 30.57] }
+        },
+        {
+          type: "Feature",
+          properties: { name: "江滩巡检点B", 等级: "低", 负责人: "张三" },
+          geometry: { type: "Point", coordinates: [114.31, 30.58] }
+        },
+        {
+          type: "Feature",
+          properties: { name: "巡检路线1" },
+          geometry: {
+            type: "LineString",
+            coordinates: [[114.29, 30.57], [114.30, 30.575], [114.31, 30.58]]
+          }
+        }
+      ]
+    };
+
+    // ② 加载：GeoJSON → DataSource（一批 Entity），返回 Promise
+    const ds = await Cesium.GeoJsonDataSource.load(geojson, {
+      clampToGround: true,               // ★ 贴地：没有这个点会埋进椭球/悬空
+      stroke: Cesium.Color.LIME,         // 线默认色
+      fill: Cesium.Color.CYAN.withAlpha(0.4)  // 面默认填充
+    });
+    viewer.dataSources.add(ds);
+    await viewer.zoomTo(ds);
+
+
+    // ===== A 组：Entity 10000 点 =====
+    console.time('A·Entity创建');
+    for (let i = 0; i < 10000; i++) {
+      viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(114.28 + Math.random() * 0.04,
+          30.56 + Math.random() * 0.03),
+        point: { pixelSize: 4, color: Cesium.Color.RED.withAlpha(0.8) }
+      });
+    }
+    console.timeEnd('A·Entity创建');
+
+    // ===== B 组：PointPrimitiveCollection 10000 点 =====
+    console.time('B·PointPrimitive创建');
+    const col = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
+    const ppArr = [];
+    for (let i = 0; i < 10000; i++) {
+      const pp = col.add({
+        position: Cesium.Cartesian3.fromDegrees(114.28 + Math.random() * 0.04,
+          30.56 + Math.random() * 0.03),
+        pixelSize: 4, color: Cesium.Color.RED.withAlpha(0.8)
+      });
+      if (i < 1000) ppArr.push(pp);   // 存前 1000 个引用
+    }
+    console.timeEnd('B·PointPrimitive创建');
+
+    // ===== 通用度量：真实 FPS（postRender 计数）+ 真实 drawcall =====
+    function measureFps(seconds = 5) {
+      return new Promise(res => {
+        let n = 0;
+        const h = viewer.scene.postRender.addEventListener(() => n++);
+        setTimeout(() => { h(); console.log(`FPS(${seconds}s):`, (n / seconds).toFixed(1)); res(); }, seconds * 1000);
+      });
+    }
+    // drawcall：Cesium 版的 renderer.info——每帧渲染结束读 commandList
+    viewer.scene.postRender.addEventListener(() => {
+      window._calls = viewer.scene.frameState.commandList.length;
+    });
+
+    function benchUpdate(setPos, label) {
+      return new Promise(res => {
+        let frames = 0, total = 0;
+        const h = viewer.scene.preRender.addEventListener(() => {
+          const t0 = performance.now();
+          setPos();
+          total += performance.now() - t0;
+          if (++frames === 60) { h(); console.log(`${label}: ${(total / 60).toFixed(2)} ms/帧（纯更新）`); res(); }
+        });
+      });
+    }
+
+    // 测量期间转动视角，5 秒后看 window._calls 和 FPS
+    await measureFps(5);
+    console.log('drawcall:', window._calls);
+
+
+    // ========== 第 5 步：动态更新对打（今天的胜负手）==========
+    const entArr = viewer.entities.values.slice(0, 1000);
+    await benchUpdate(() => {
+      entArr.forEach(e => {
+        e.position = Cesium.Cartesian3.fromDegrees(114.28 + Math.random() * 0.04,
+          30.56 + Math.random() * 0.03);
+      });
+    }, 'A·Entity 更新1000点');
+
+    await benchUpdate(() => {
+      ppArr.forEach(p => {
+        p.position = Cesium.Cartesian3.fromDegrees(114.28 + Math.random() * 0.04,
+          30.56 + Math.random() * 0.03);
+      });
+    }, 'B·Collection 更新1000点');
+
+
+    console.time('C·GeometryInstance 批量');
+    // ★ 修法 1：fromDimensions 工厂方法，且只建一次、1000 个实例共享
+    const boxGeo = Cesium.BoxGeometry.fromDimensions({
+      dimensions: new Cesium.Cartesian3(20, 20, 20),
+      vertexFormat: Cesium.PerInstanceColorAppearance.VERTEX_FORMAT
+    });
+    const instances = [];
+    for (let i = 0; i < 1000; i++) {
+      instances.push(new Cesium.GeometryInstance({
+        geometry: boxGeo,                       // ★ 共享同一个几何体
+        modelMatrix: Cesium.Transforms.eastNorthUpToFixedFrame(
+          Cesium.Cartesian3.fromDegrees(114.28 + Math.random() * 0.04,
+            30.56 + Math.random() * 0.03, 30)),
+        attributes: {
+          color: Cesium.ColorGeometryInstanceAttribute.fromColor(
+            Cesium.Color.fromHsl(Math.random(), 0.8, 0.5, 0.9))
+        }
+      }));
+    }
+    viewer.scene.primitives.add(new Cesium.Primitive({
+      geometryInstances: instances,
+      appearance: new Cesium.PerInstanceColorAppearance({ closed: true, translucent: false }),
+      asynchronous: false          // ★ 修法 2：同步建批，基准测试避免 worker 异步干扰
+    }));
+    console.timeEnd('C·GeometryInstance 批量');
+
+
+  </script>
+</body>
+
+</html>
